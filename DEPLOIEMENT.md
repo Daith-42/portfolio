@@ -34,6 +34,27 @@ redirections et 404.
 
 ---
 
+## Publication par Cloudflare Pages
+
+Depuis décembre 2026, le site en ligne est construit et servi par **Cloudflare Pages** (la box
+Internet de la maison coupait trop souvent). Les adresses ne changent pas.
+
+- **À chaque push sur `prod`**, Cloudflare Pages récupère la branche et lance
+  `bash deploy/pages-build.sh`, puis publie le dossier `public`.
+- Le script copie **uniquement les fichiers publiés** (même liste que `portfolio-sync.sh` et
+  `tools/check-site.py`) et génère `public/_headers` à partir de `deploy/nginx.conf` : les en-têtes
+  de sécurité (CSP…) n'ont toujours qu'une seule source.
+- **Le processus ne change pas** : push sur `main` → vérification GitHub Actions → `git push origin main:prod`.
+- Les redirections `daith42.fr` / `www.daith42.fr` sont faites par une *Redirect Rule* Cloudflare,
+  et la page 404 est servie par Pages (`404.html`).
+- **Le serveur asushome1 et sa synchro restent en place en secours** : tout ce qui suit fonctionne
+  toujours. Pour revenir dessus, il suffit de remettre la route `david-ameline.daith42.fr` dans le
+  tunnel asushome1 et de retirer le domaine du projet Pages.
+
+Tester la construction en local (Git Bash) : `bash deploy/pages-build.sh`, puis supprimer `public/`.
+
+---
+
 ## Installation (une seule fois)
 
 ### 1. Envoyer les fichiers sur GitHub

@@ -7,6 +7,9 @@ versions/
 # Paquet généré par tools/deploy.sh
 build/
 
+# Site construit par deploy/pages-build.sh pour Cloudflare Pages
+public/
+
 # Secrets (jeton du tunnel Cloudflare) : uniquement sur le serveur
 .env
 *.env
