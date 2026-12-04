@@ -20,9 +20,9 @@ SITE = "https://david-ameline.daith42.fr"
 # ---------------------------------------------------------------------------
 BLOCKS = [
     ("""            Étudiant en informatique à SUPINFO, je cherche un <strong>stage</strong> pour l'été 2027,
-            puis une <strong>alternance</strong> à partir de septembre 2027, pour gagner en expérience sur des projets concrets.""",
+            puis une <strong>alternance</strong> dès début octobre 2027, pour gagner en expérience sur des projets concrets.""",
      """            IT student at SUPINFO, I'm looking for an <strong>internship</strong> for summer 2027,
-            then a <strong>work-study placement</strong> from September 2027, to gain experience on real projects."""),
+            then a <strong>work-study placement</strong> from early October 2027, to gain experience on real projects."""),
     ("""Il faut <del>corigé</del> <ins>corriger</ins> les <del>fote</del> <ins>fautes</ins> sans quitter sa fenêtre""",
      """It <del>fixs</del> <ins>fixes</ins> your <del>speling</del> <ins>spelling</ins> without leaving the window"""),
     ("""<li><strong>Import du relevé bancaire</strong> au format CSV, avec un aperçu à valider avant l'enregistrement</li>""",
@@ -105,7 +105,7 @@ TEXT = {
     "Juin → sept. 2027": "June → Sept. 2027",
     "2 mois minimum": "2 months minimum",
     "Alternance": "Work-study",
-    "Dès sept. 2027": "From Sept. 2027",
+    "Dès oct. 2027": "From Oct. 2027",
     "1 semaine / 1 semaine": "1 week school / 1 week work",
     "Lieu": "Location",
     "Tours · Région parisienne": "Tours · Paris region",
@@ -386,7 +386,7 @@ def translate(fr: str) -> str:
     person = data["mainEntity"]
     person["jobTitle"] = "IT student"
     person["description"] = ("Second-year IT student at SUPINFO, looking for an internship from June to September 2027, "
-                             "then a work-study placement (1 week school / 1 week work) from September 2027. "
+                             "then a work-study placement (1 week school / 1 week work) from early October 2027. "
                              "Interested in development, system administration and cybersecurity.")
     person["knowsAbout"] = ["Web development", "Vue.js", "React", "Laravel", "PHP", "TypeScript", "Python", "C", "Java",
                             "SQL", "Linux", "System administration", "Docker", "Networking", "Systems security"]
